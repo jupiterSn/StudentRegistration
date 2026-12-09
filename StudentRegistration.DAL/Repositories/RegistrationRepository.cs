@@ -16,6 +16,26 @@ namespace StudentRegistration.DAL.Repositories
             _context = context;
         }
 
+        public IEnumerable<Registration> GetAll()
+        {
+            return _context.Registrations.AsNoTracking().ToList();
+        }
+
+        public Registration? GetById(int id)
+        {
+            var registrations = _context.Registrations.ToList();
+
+            foreach (var registration in registrations)
+            {
+                if (registration.RegistrationId == id)
+                {
+                    return registration;
+                }
+            }
+
+            return null;
+        }
+
         public bool StudentExists(int studentId)
         {
             var students = _context.Students.AsNoTracking().ToList();
@@ -61,7 +81,7 @@ namespace StudentRegistration.DAL.Repositories
             return false;
         }
 
-        public bool RegistrationExists(int studentId, int courseId, int semesterId)
+        public bool RegistrationExists(int studentId, int courseId, int semesterId, int id = 0)
         {
             var registrations = _context.Registrations.AsNoTracking().ToList();
 
@@ -69,7 +89,8 @@ namespace StudentRegistration.DAL.Repositories
             {
                 if (registration.StudentId == studentId &&
                     registration.CourseId == courseId &&
-                    registration.SemesterId == semesterId)
+                    registration.SemesterId == semesterId &&
+                    registration.RegistrationId != id)
                 {
                     return true;
                 }
@@ -81,6 +102,11 @@ namespace StudentRegistration.DAL.Repositories
         public void Register(Registration registration)
         {
             _context.Registrations.Add(registration);
+        }
+
+        public void Delete(Registration registration)
+        {
+            _context.Registrations.Remove(registration);
         }
 
         public void Save()
