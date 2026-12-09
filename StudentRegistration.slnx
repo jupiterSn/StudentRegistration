@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="StudentRegistration.API/StudentRegistration.API.csproj" />
+  <Project Path="StudentRegistration.BLL/StudentRegistration.BLL.csproj" />
+  <Project Path="StudentRegistration.DAL/StudentRegistration.DAL.csproj" />
+</Solution>
